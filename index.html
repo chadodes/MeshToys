@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeshToys — a firmware marketplace for dual-slot ESP32 mesh devices</title>
+<meta name="description" content="Browse, download, verify and install firmwares for dual-slot ESP32 mesh devices, straight from the device's own dashboard. No computer, no serial cable, no NAS.">
+<style>
+  :root{
+    --lime:#A9D92B; --cyan:#2BB7C6; --ink:#E8EEF7; --mut:#8FA3C8;
+    --bg:#0A1120; --card:#101A30; --line:rgba(143,163,200,.22);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+    background:
+      linear-gradient(rgba(43,183,198,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(43,183,198,.05) 1px,transparent 1px),
+      radial-gradient(1100px 500px at 50% -80px,#16294d,var(--bg));
+    background-size:34px 34px,34px 34px,100% 100%;}
+  .wrap{max-width:1020px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{width:46px;height:46px;border:2px solid var(--lime);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--lime);font-weight:900;font-size:1.3rem;box-shadow:0 0 18px rgba(169,217,43,.35)}
+  h1{font-size:1.9rem;margin:0;letter-spacing:.02em}
+  h1 .shop{color:var(--lime)}
+  .tag{color:var(--mut);width:100%;margin:2px 0 0;font-size:1.02rem}
+  h2{font-size:1.25rem;margin:38px 0 6px;letter-spacing:.04em}
+  h2 .accent{color:var(--lime)}
+  p.lead{color:var(--mut);line-height:1.55;max-width:70ch}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h3{margin:0 0 4px;font-size:1.08rem}
+  .ver{display:inline-block;background:rgba(169,217,43,.14);color:var(--lime);border:1px solid rgba(169,217,43,.5);
+    padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700;margin-left:8px;vertical-align:2px}
+  .base{display:inline-block;background:rgba(43,183,198,.12);color:var(--cyan);border:1px solid rgba(43,183,198,.5);
+    padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700;margin-left:6px;vertical-align:2px}
+  .desc{color:var(--mut);line-height:1.5;font-size:.94rem;min-height:3.2em}
+  .meta{font-size:.8rem;color:var(--mut);border-top:1px solid var(--line);padding-top:9px;margin-top:10px;line-height:1.7;word-break:break-all}
+  .meta b{color:var(--ink);font-weight:600}
+  .btn{display:inline-block;margin-top:12px;background:var(--lime);color:#0A1120;font-weight:800;text-decoration:none;
+    padding:9px 18px;border-radius:9px;font-size:.92rem}
+  .btn.ghost{background:transparent;color:var(--cyan);border:1px solid rgba(43,183,198,.55);margin-left:8px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .step .n{color:var(--lime);font-weight:900;font-size:1.3rem}
+  .step h3{margin:4px 0 4px;font-size:1rem}
+  .step p{color:var(--mut);font-size:.9rem;line-height:1.5;margin:0}
+  ul.rules{color:var(--mut);line-height:1.65;max-width:75ch}
+  ul.rules b{color:var(--ink)}
+  code{background:rgba(143,163,200,.14);padding:1px 6px;border-radius:5px;font-size:.86em;color:var(--ink)}
+  a{color:var(--cyan)}
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .err{color:#e8a33d}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">M</div>
+    <h1>Mesh<span class="shop">Toys</span></h1>
+    <p class="tag">A firmware marketplace for dual-slot ESP32 mesh devices. Browse the catalog from the
+    device's own dashboard, download a firmware over WiFi, watch it verify itself, and boot it in the
+    other app slot — no computer, no serial cable, no NAS. After that, switching works fully offline.</p>
+  </header>
+
+  <h2>The <span class="accent">Catalog</span></h2>
+  <p class="lead" id="catnote">Loading the live catalog…</p>
+  <div class="cards" id="toys"></div>
+
+  <h2>How it <span class="accent">works</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Browse</h3><p>A MeshToys base firmware fetches this catalog (<code>toys.json</code>) and caches it on the device, so the list works offline too.</p></div>
+    <div class="step"><div class="n">2</div><h3>Download</h3><p>Pick a toy and it streams over HTTPS into the on-board store partition — never touching the running firmware.</p></div>
+    <div class="step"><div class="n">3</div><h3>Verify</h3><p>Four checks before anything is installed: file size, SHA-256, image structure, and the toy's identity marker and revision.</p></div>
+    <div class="step"><div class="n">4</div><h3>Switch</h3><p>Install writes the idle app slot only, then a boot flip runs the new toy. Your other firmware stays one switch away.</p></div>
+  </div>
+
+  <h2>Rules for <span class="accent">toy authors</span></h2>
+  <ul class="rules">
+    <li><b>One partition profile:</b> <code>tlora-dual-1280</code> — dual 1,280 KiB app slots plus the shared store. If it isn't built on the profile, it can't be listed.</li>
+    <li><b>Identity marker:</b> every toy embeds <code>meshtoy:&lt;id&gt; rev:&lt;version&gt;</code> in its image, so any base can tell what's installed and what's staged.</li>
+    <li><b>Settings isolation:</b> one NVS namespace per toy, declared in the catalog. Toys never write outside it.</li>
+    <li><b>App images only</b> in the catalog; factory images stay on each project's own release page for first install and recovery.</li>
+    <li>Full details in the <a href="https://github.com/chadodes/MeshToys/blob/main/SPEC.md">MeshToys spec</a>. Listing a toy is a pull request against <code>toys.json</code>.</li>
+  </ul>
+
+  <h2>First <span class="accent">install</span></h2>
+  <p class="lead">A board joins MeshToys by flashing a base firmware once over USB, using the factory
+  image from a founding toy's release page:
+  <a href="https://github.com/chadodes/MultipassRelayStation/releases">Meshtastic station</a> ·
+  <a href="https://github.com/chadodes/MultiPassRelayStation-MC/releases">MeshCore station</a>.
+  From then on, everything arrives over the air from the catalog.</p>
+
+  <footer>
+    <span>MeshToys — designed by Chad Ringstrom, 2026</span>
+    <span><a href="https://github.com/chadodes/MeshToys">github.com/chadodes/MeshToys</a> · <a href="toys.json">toys.json</a></span>
+  </footer>
+</div>
+<script>
+  var repos = {
+    "multipass-meshtastic": "https://github.com/chadodes/MultipassRelayStation",
+    "multipass-meshcore": "https://github.com/chadodes/MultiPassRelayStation-MC"
+  };
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  fetch("toys.json").then(function(r){ return r.json(); }).then(function(m){
+    document.getElementById("catnote").textContent =
+      "Live from toys.json in the MeshToys repo (updated " + (m.updated || "—") + ", partition profile " + (m.partitionProfile || "—") + "). The same file your device's dashboard shops from.";
+    var box = document.getElementById("toys");
+    (m.toys || []).forEach(function(t){
+      var c = el("div", "card");
+      var h = el("h3", null, t.name);
+      h.appendChild(el("span", "ver", "v" + t.version));
+      if (t.base) h.appendChild(el("span", "base", "BASE"));
+      c.appendChild(h);
+      c.appendChild(el("p", "desc", t.description));
+      var meta = el("div", "meta");
+      meta.innerHTML = "Size <b>" + (t.size/1024).toFixed(0) + " KB</b> · NVS <b>" + t.nvsNamespace + "</b><br>SHA-256 <b>" + (t.sha256 || "").substring(0, 16) + "…</b>";
+      c.appendChild(meta);
+      var d = el("a", "btn", "Download .bin"); d.href = t.url; c.appendChild(d);
+      if (repos[t.id]) { var g = el("a", "btn ghost", "Project repo"); g.href = repos[t.id]; c.appendChild(g); }
+      box.appendChild(c);
+    });
+    if (!box.children.length) document.getElementById("catnote").innerHTML = "<span class='err'>The catalog is empty right now.</span>";
+  }).catch(function(){
+    document.getElementById("catnote").innerHTML = "<span class='err'>Could not load toys.json — the catalog lives in the <a href='https://github.com/chadodes/MeshToys'>MeshToys repo</a>.</span>";
+  });
+</script>
+</body>
+</html>
