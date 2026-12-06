@@ -16,7 +16,7 @@ Once a toy is on the board, switching works fully offline.
 
 | Toy | What it does | Repo |
 |-----|--------------|------|
-| Multipass Relay Station (Meshtastic) | Bridges the LongFast ⇄ LongTurbo public channels | [MultipassRelayStation](https://github.com/chadodes/MultipassRelayStation) |
+| Multipass Relay Station (Meshtastic) | Bridges the LongFast ⇄ LongTurbo public channels | [MultipassRelayStation](https://github.com/chadodes/MultiPassRelayStation-MT) |
 | Multipass Relay Station (MeshCore) | Bridges MeshCore Canada ⇄ Private Fast profiles | [MultipassRelayStation-MC](https://github.com/chadodes/MultiPassRelayStation-MC) |
 
 Both run on the LilyGO T-LoRa Dual and already ship the install/switch

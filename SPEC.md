@@ -145,7 +145,7 @@ Schema (v1):
       "name": "Multipass Relay Station (Meshtastic)",
       "description": "Relay-only bridge merging the LongFast and LongTurbo public channels, with dashboard, terminal decode, MQTT/Home Assistant and OTA.",
       "version": "0.10.1",
-      "url": "https://github.com/chadodes/MultipassRelayStation/releases/download/v0.10.1/multipass-stage-e-v0.10.1-app.bin",
+      "url": "https://github.com/chadodes/MultiPassRelayStation-MT/releases/download/v0.10.1/multipass-stage-e-v0.10.1-app.bin",
       "size": 1154640,
       "sha256": "cfecd9282e531e496ff6111472ea5b7a7c741d087a9d15aacb1651404bcec880",
       "marker": "multipass-proto:meshtastic",
@@ -236,6 +236,69 @@ download replaces the stored partner and vice versa. The UI must say
 which toy (and rev) the store currently holds. Installed toys are
 unaffected; the store is only a fallback source for re-flashing a slot.
 
+### 6.7 WiFi credential escrow and the pre-switch check
+
+A switched-to firmware that boots with no WiFi credentials is stranded:
+no dashboard, no marketplace, recovery only by serial cable (learned
+2026-12-06, twice). The ecosystem therefore keeps a shared credential
+escrow that every participating firmware maintains:
+
+- NVS namespace `meshtoy`, keys `wssid` / `wpass`.
+- Whenever a firmware's own WiFi credentials are set or changed, it
+  MUST mirror them into the escrow.
+- At boot, a firmware whose own credentials are empty MUST adopt from
+  the escrow before giving up on WiFi. (Legacy fallback: the founding
+  stations' own namespaces — `multipass` keys `wssid`/`wpass`,
+  `multipassmc` keys `ssid`/`pass` — which the companion toy's v0.1.1
+  adoption already reads; the escrow supersedes them as firmwares rev.)
+- **Pre-switch check:** when the user arms a Switch and the escrow is
+  empty, the page MUST first prompt for an SSID and password and store
+  them to the escrow, so the incoming firmware can adopt them on its
+  first boot. When the escrow is populated, the switch proceeds and
+  the page notes the incoming firmware can adopt the escrowed
+  credentials if it has none of its own.
+
+The escrow lives in NVS, not the filesystem: filesystem formats and
+DataStore erases must not be able to take the credentials down with
+them. (The 2026-12-06 rescue-erase that cleared station NVS namespaces
+is the counterexample that motivates keeping a deliberate, single,
+well-known namespace every firmware re-mirrors on change.)
+
+### 6.8 The `/flash` page (manual OTA back door)
+
+Every MeshToys web UI SHOULD serve a `/flash` page: a plain file
+chooser that accepts an app image and writes it **directly to the idle
+app slot** (the Update mechanism), bypassing the catalog and the
+store. This is the recovery and experimentation path for builds that
+are not in the catalog — and, on firmwares whose filesystem store
+cannot hold a full image, the only OTA path at all.
+
+- Sanity checks before writing: valid ESP32 image structure, size
+  ≤ idle-slot size. Marker/profile checks are NOT required — it is a
+  back door — but the page MUST say so, and say which slot will be
+  written.
+- After a verified write, the page offers Switch (boot the new image)
+  or staying put; the previous firmware remains in the other slot.
+- Access follows the hosting firmware's existing posture (stations:
+  behind the settings unlock; the companion toy v1: LAN-open like the
+  rest of its page).
+
+### 6.9 The running toy's own update callout
+
+The marketplace MUST call out the currently running toy explicitly at
+the top of its UI, in plain language:
+
+- Newer catalog version: **"Currently running \<name> vX.X — update
+  available (vY.Y)"** with a single **Update** action that runs the
+  whole pipeline (download, verify, install to the idle slot, reboot
+  into it) with progress shown — not the bare Download → Switch
+  two-step the catalog list uses for other toys.
+- Same version: "Currently running \<name> vX.X — up to date."
+
+The catalog list below keeps the per-toy statuses for everything else;
+the callout exists so the common case — updating the firmware you are
+looking at — reads at a glance and takes one click.
+
 ## 7. Listing a toy (author checklist)
 
 1. Build against the §3 partition profile; confirm the partitions.bin
@@ -265,5 +328,5 @@ unaffected; the store is only a fallback source for re-flashing a slot.
 ---
 
 *MeshToys is a Chad Ringstrom project. Founding toys:
-[MultipassRelayStation](https://github.com/chadodes/MultipassRelayStation) ·
+[MultipassRelayStation](https://github.com/chadodes/MultiPassRelayStation-MT) ·
 [MultipassRelayStation-MC](https://github.com/chadodes/MultiPassRelayStation-MC)*
