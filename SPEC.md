@@ -215,7 +215,20 @@ Any failure deletes the staged file and reports which check failed.
 - A base update is not special: the running firmware's own successor is
   installed to the idle slot like any toy, and takes over on Switch.
 
-### 6.5 The store is shared
+### 6.5 Loader discovery
+
+A base MUST advertise itself on the local network with the mDNS
+hostname **`meshtoy`** (i.e. its dashboard answers at
+`http://meshtoy.local`), and SHOULD use the same name as its WiFi/DHCP
+hostname. One fixed address for the loader, whichever base or protocol
+is currently running — users bookmark `meshtoy.local` once and always
+reach the device that loads the toys. (MQTT topics, discovery names and
+toy identities keep their own per-toy names; only the network hostname
+is standardised. The founding bases adopted this in MT 0.11.1 / MC
+0.8.1, replacing their per-protocol `multipass.local` /
+`multipassmc.local` names.)
+
+### 6.6 The store is shared
 
 The marketplace staging slot is the same store the protocol switcher
 uses for its partner image — the partition fits one image, so staging a
