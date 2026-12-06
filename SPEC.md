@@ -150,6 +150,7 @@ Schema (v1):
       "sha256": "cfecd9282e531e496ff6111472ea5b7a7c741d087a9d15aacb1651404bcec880",
       "marker": "multipass-proto:meshtastic",
       "nvsNamespace": "multipass",
+      "type": "station",
       "base": true
     }
   ]
@@ -166,6 +167,13 @@ Field rules:
 - `marker` is the marker prefix the image must contain (without the
   ` rev:` part); the rev parsed from the image must equal `version`.
 - `base: true` advertises that the toy implements §6.
+- `type` classifies what kind of firmware the toy is: `station`
+  (infrastructure — a relay/base implementing §6) or `companion`
+  (a client node that serves a phone app). Added within schema 1 as
+  an additive field: existing parsers ignore it, and firmwares
+  forward it in their served catalog as they rev. New values are
+  added here as new kinds of toys appear; UIs may group or label by
+  it (the storefront does).
 
 ## 6. Base firmware behaviour
 
