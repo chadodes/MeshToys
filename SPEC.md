@@ -168,8 +168,11 @@ Field rules:
   ` rev:` part); the rev parsed from the image must equal `version`.
 - `base: true` advertises that the toy implements §6.
 - `type` classifies what kind of firmware the toy is: `station`
-  (infrastructure — a relay/base implementing §6) or `companion`
-  (a client node that serves a phone app). Added within schema 1 as
+  (infrastructure — a relay/base implementing §6), `companion`
+  (a client node that serves a phone app), or `scanner`
+  (a receive-only monitor that listens and decodes but never
+  transmits; added 2026-12-06 with the Meshtastic Scanner).
+  Added within schema 1 as
   an additive field: existing parsers ignore it, and firmwares
   forward it in their served catalog as they rev. New values are
   added here as new kinds of toys appear; UIs may group or label by
