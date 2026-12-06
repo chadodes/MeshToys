@@ -30,9 +30,10 @@ The full checklist is SPEC §7.
 
 ## Status
 
-Spec v0.1 draft. The catalog client (manifest fetch + download) is the
-next build; the two founding toys are listed and installable today via
-their built-in switcher.
+Spec v0.1 draft. The catalog client (manifest fetch/cache, verified
+download into the on-board store, install via the switcher) is built
+into MultipassRelayStation 0.11.0 and MultipassRelayStation-MC 0.8.0,
+awaiting on-device test.
 
 ---
 
