@@ -34,6 +34,9 @@ Spec v0.1 draft. The catalog client (manifest fetch/cache, verified
 download into the on-board store, install via the switcher) is verified
 working on device in MultipassRelayStation 0.11.3 and
 MultipassRelayStation-MC 0.8.3 — the catalog points at those releases.
+The first non-base toy joined the catalog on 2026-12-06: the MeshCore
+Companion (T-LoRa Dual) v0.1.2, which carries the same marketplace
+client, so it can update itself — and be installed by any base.
 Bases answer on the LAN as `meshtoy.local` (SPEC §6.5), and the
 storefront lives at https://meshtoys.shop.
 
