@@ -1,0 +1,39 @@
+# MeshToys
+
+**A firmware marketplace for dual-slot ESP32 mesh devices.**
+
+A MeshToys base firmware browses this catalog from its web dashboard,
+downloads a firmware ("toy") over WiFi, verifies it against the manifest
+(size, SHA-256, identity marker, image structure), installs it into the
+idle app slot, and boots it — no computer, no serial cable, no NAS.
+Once a toy is on the board, switching works fully offline.
+
+- **Spec:** [SPEC.md](SPEC.md) — partition profile, toy identity rules,
+  manifest schema, and base-firmware behaviour.
+- **Catalog:** [toys.json](toys.json) — the live manifest a base fetches.
+
+## The founding toys
+
+| Toy | What it does | Repo |
+|-----|--------------|------|
+| Multipass Relay Station (Meshtastic) | Bridges the LongFast ⇄ LongTurbo public channels | [MultipassRelayStation](https://github.com/chadodes/MultipassRelayStation) |
+| Multipass Relay Station (MeshCore) | Bridges MeshCore Canada ⇄ Private Fast profiles | [MultipassRelayStation-MC](https://github.com/chadodes/MultiPassRelayStation-MC) |
+
+Both run on the LilyGO T-LoRa Dual and already ship the install/switch
+half of the spec as their on-device protocol switcher.
+
+## Listing a toy
+
+Build against the spec's partition profile, embed your identity marker,
+publish a release in your own repo, and open a PR bumping `toys.json`.
+The full checklist is SPEC §7.
+
+## Status
+
+Spec v0.1 draft. The catalog client (manifest fetch + download) is the
+next build; the two founding toys are listed and installable today via
+their built-in switcher.
+
+---
+
+*Designed by Chad Ringstrom, 2026.*
