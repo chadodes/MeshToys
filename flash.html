@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeshToys — Web Flasher</title>
+<meta name="description" content="Install a complete MeshToys factory image on a T-LoRa Dual over USB serial, straight from the browser. For first installs and recovery.">
+<style>
+  :root{
+    --lime:#A9D92B; --cyan:#2BB7C6; --ink:#E8EEF7; --mut:#8FA3C8;
+    --bg:#0A1120; --card:#101A30; --line:rgba(143,163,200,.22);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+    background:
+      linear-gradient(rgba(43,183,198,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(43,183,198,.05) 1px,transparent 1px),
+      radial-gradient(1100px 500px at 50% -80px,#16294d,var(--bg));
+    background-size:34px 34px,34px 34px,100% 100%;}
+  .wrap{max-width:1020px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{width:46px;height:46px;border:2px solid var(--lime);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--lime);font-weight:900;font-size:1.3rem;box-shadow:0 0 18px rgba(169,217,43,.35)}
+  h1{font-size:1.9rem;margin:0;letter-spacing:.02em}
+  h1 .shop{color:var(--lime)}
+  .tag{color:var(--mut);width:100%;margin:2px 0 0;font-size:1.02rem}
+  h2{font-size:1.25rem;margin:38px 0 6px;letter-spacing:.04em}
+  h2 .accent{color:var(--lime)}
+  p.lead{color:var(--mut);line-height:1.55;max-width:70ch}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h3{margin:0 0 4px;font-size:1.08rem}
+  .ver{display:inline-block;background:rgba(169,217,43,.14);color:var(--lime);border:1px solid rgba(169,217,43,.5);
+    padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700;margin-left:8px;vertical-align:2px}
+  .base{display:inline-block;background:rgba(43,183,198,.12);color:var(--cyan);border:1px solid rgba(43,183,198,.5);
+    padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700;margin-left:6px;vertical-align:2px}
+  .type{display:inline-block;background:rgba(143,163,200,.10);color:var(--ink);border:1px solid rgba(143,163,200,.5);
+    padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700;margin-left:6px;vertical-align:2px}
+  .desc{color:var(--mut);line-height:1.5;font-size:.94rem;min-height:3.2em}
+  .meta{font-size:.8rem;color:var(--mut);border-top:1px solid var(--line);padding-top:9px;margin-top:10px;line-height:1.7;word-break:break-all}
+  .meta b{color:var(--ink);font-weight:600}
+  .btn{display:inline-block;margin-top:12px;background:var(--lime);color:#0A1120;font-weight:800;text-decoration:none;
+    padding:9px 18px;border-radius:9px;font-size:.92rem}
+  .btn.ghost{background:transparent;color:var(--cyan);border:1px solid rgba(43,183,198,.55);margin-left:8px}
+  .warn{border-color:rgba(232,163,61,.55)}
+  .warn h3{color:#e8a33d}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .step .n{color:var(--lime);font-weight:900;font-size:1.3rem}
+  .step h3{margin:4px 0 4px;font-size:1rem}
+  .step p{color:var(--mut);font-size:.9rem;line-height:1.5;margin:0}
+  code{background:rgba(143,163,200,.14);padding:1px 6px;border-radius:5px;font-size:.86em;color:var(--ink)}
+  a{color:var(--cyan)}
+  esp-web-install-button{display:inline-block;margin-top:12px}
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">M</div>
+    <h1>Mesh<span class="shop">Toys</span></h1>
+    <p class="tag">Web Flasher — install a complete factory image over USB serial, straight from the browser.
+    <a href="index.html">← Back to the Catalog</a></p>
+  </header>
+
+  <h2>First install &amp; <span class="accent">recovery</span></h2>
+  <div class="cards">
+    <div class="card warn">
+      <h3>Read this first</h3>
+      <p class="desc">This page installs a complete <b>factory image</b> over USB serial from your browser
+      (Chrome or Edge on desktop, using Web Serial) — for first installs and recovery.
+      Upgrades belong in the on-device marketplace instead, where they arrive over WiFi and
+      keep everything in place.</p>
+      <p class="desc"><b>Warning:</b> a factory install resets NVS settings — WiFi, MQTT, and the
+      settings PIN will need re-entry afterwards. The shared filesystem is <b>not</b> touched:
+      a companion's identity and contacts, for example, survive.</p>
+    </div>
+  </div>
+
+  <h2>Pick a <span class="accent">firmware</span></h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Multipass Relay Station (Meshtastic)<span class="ver">v0.11.3</span><span class="type">Station</span></h3>
+      <p class="desc">Relay-only bridge merging the LongFast and LongTurbo public channels on one T-LoRa Dual: packet-level forwarding, dashboard with live terminal decode, MQTT/Home Assistant, OTA, and the on-device protocol switcher.</p>
+      <esp-web-install-button manifest="manifest-multipass-meshtastic.json"></esp-web-install-button>
+    </div>
+    <div class="card">
+      <h3>Multipass Relay Station (MeshCore)<span class="ver">v0.8.3</span><span class="type">Station</span></h3>
+      <p class="desc">MeshCore sibling of the Meshtastic station: dual-radio profile bridge (Canada 910.525 MHz and Private Fast 918.0 MHz) with flood routing, dashboard, terminal decode, signed adverts, MQTT/Home Assistant, OTA, and the on-device protocol switcher.</p>
+      <esp-web-install-button manifest="manifest-multipass-meshcore.json"></esp-web-install-button>
+    </div>
+    <div class="card">
+      <h3>MeshCore Companion (T-LoRa Dual)<span class="ver">v0.1.3</span><span class="type">Companion</span></h3>
+      <p class="desc">Stock MeshCore WiFi companion for the T-LoRa Dual with the radio 1/2 antenna switcher and the MeshToys marketplace web interface: companion app over TCP 5000, first-boot WiFi credential adoption from a base station's NVS, and an always-on serial text CLI.</p>
+      <esp-web-install-button manifest="manifest-meshcore-companion.json"></esp-web-install-button>
+    </div>
+  </div>
+
+  <h2>How to <span class="accent">flash</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Connect</h3><p>Connect the board's UART adapter by USB.</p></div>
+    <div class="step"><div class="n">2</div><h3>Hold BOOT</h3><p>These adapters have no auto-reset — hold BOOT (GPIO 0 to GND) while you click Connect and pick the serial port, then release BOOT once installing starts.</p></div>
+    <div class="step"><div class="n">3</div><h3>Power-cycle</h3><p>When it finishes, power-cycle the board so the new firmware starts.</p></div>
+    <div class="step"><div class="n">4</div><h3>Find it</h3><p>The firmware answers at <a href="http://meshtoy.local">http://meshtoy.local</a> — companions may adopt WiFi from the credential escrow; stations need their serial setup if NVS was reset.</p></div>
+  </div>
+
+  <footer>
+    <span>MeshToys — designed by Chad Ringstrom, 2026</span>
+    <span><a href="https://github.com/chadodes/MeshToys">github.com/chadodes/MeshToys</a> · <a href="toys.json">toys.json</a></span>
+  </footer>
+</div>
+</body>
+</html>

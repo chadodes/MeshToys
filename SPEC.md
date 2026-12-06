@@ -318,6 +318,9 @@ looking at — reads at a glance and takes one click.
 5. Review verifies: URL reachable, asset size/SHA-256 match the entry,
    marker present in the asset with the matching rev, image passes the
    §6.3 structure check, image ≤ slot size.
+6. Copy the factory image into the MeshToys repo under bins/ and bump
+   the matching manifest-*.json version (the web flasher at /flash.html
+   serves these; release assets can't be used — no CORS).
 
 ## 8. Open questions / v2 candidates
 
