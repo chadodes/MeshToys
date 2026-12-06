@@ -31,9 +31,11 @@ The full checklist is SPEC §7.
 ## Status
 
 Spec v0.1 draft. The catalog client (manifest fetch/cache, verified
-download into the on-board store, install via the switcher) is built
-into MultipassRelayStation 0.11.0 and MultipassRelayStation-MC 0.8.0,
-awaiting on-device test.
+download into the on-board store, install via the switcher) is verified
+working on device in MultipassRelayStation 0.11.3 and
+MultipassRelayStation-MC 0.8.3 — the catalog points at those releases.
+Bases answer on the LAN as `meshtoy.local` (SPEC §6.5), and the
+storefront lives at https://meshtoys.shop.
 
 ---
 
