@@ -1,1 +1,1 @@
-{"name": "Meshtastic Scanner (T-LoRa Dual)", "version": "0.1.1", "builds": [{"chipFamily": "ESP32", "parts": [{"path": "bins/meshtastic-scanner-v0.1.1.bin", "offset": 0}]}]}
+{"name":"Meshtastic Scanner (T-LoRa Dual)","version":"0.1.2","builds":[{"chipFamily":"ESP32","parts":[{"path":"bins/meshtastic-scanner-v0.1.2.bin","offset":0}]}]}

@@ -1,1 +1,1 @@
-{"builds":[{"chipFamily":"ESP32","parts":[{"offset":0,"path":"bins/multipass-stage-e-v0.11.3.bin"}]}],"name":"Multipass Relay Station (Meshtastic)","version":"0.11.3"}
+{"builds":[{"chipFamily":"ESP32","parts":[{"offset":0,"path":"bins/multipass-stage-e-v0.12.2.bin"}]}],"name":"Multipass Relay Station (Meshtastic)","version":"0.12.2"}
