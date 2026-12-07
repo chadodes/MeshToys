@@ -22,6 +22,8 @@ Once a toy is on the board, switching works fully offline.
 Both run on the LilyGO T-LoRa Dual and already ship the install/switch
 half of the spec as their on-device protocol switcher.
 
+**Get the board:** [T-LoRa Dual at LilyGO](https://www.lilygo.cc/3cbm9h) — *affiliate link: buying through it supports this project at no extra cost to you.*
+
 ## Listing a toy
 
 Build against the spec's partition profile, embed your identity marker,
