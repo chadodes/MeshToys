@@ -1,0 +1,1 @@
+{"name":"MeshCore Scanner (T-LoRa Dual)","version":"0.1.1","builds":[{"chipFamily":"ESP32","parts":[{"path":"bins/meshcore-scanner-v0.1.1.bin","offset":0}]}]}
