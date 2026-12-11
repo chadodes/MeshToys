@@ -24,6 +24,8 @@ half of the spec as their on-device protocol switcher.
 
 **Get the board:** [T-LoRa Dual at LilyGO](https://www.lilygo.cc/3cbm9h) — *affiliate link: buying through it supports this project at no extra cost to you.*
 
+**Board docs:** [LilyGO T-LoRa Dual wiki](https://wiki.lilygo.cc/products/t-lora-series/t-lora-dual/) — official pinout, specs, and schematic.
+
 ## Listing a toy
 
 Build against the spec's partition profile, embed your identity marker,
