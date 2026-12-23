@@ -1,1 +1,15 @@
-{"builds":[{"chipFamily":"ESP32","parts":[{"offset":0,"path":"bins/multipassmc-stage-e-v0.9.3.bin"}]}],"name":"Multipass Relay Station (MeshCore)","version":"0.9.3"}
+{
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "offset": 0,
+          "path": "bins/multipassmc-stage-e-v0.9.4.bin"
+        }
+      ]
+    }
+  ],
+  "name": "Multipass Relay Station (MeshCore)",
+  "version": "0.9.4"
+}
