@@ -1,1 +1,1 @@
-{"builds":[{"chipFamily":"ESP32","parts":[{"offset":0,"path":"bins/multipass-repeater-companion-v0.1.0.bin"}]}],"name":"Multipass Repeater + Companion (MeshCore)","version":"0.1.0"}
+{"builds":[{"chipFamily":"ESP32","parts":[{"offset":0,"path":"bins/multipass-repeater-companion-v0.1.4.bin"}]}],"name":"Multipass Repeater + Companion (MeshCore)","version":"0.1.4"}
