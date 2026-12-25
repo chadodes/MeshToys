@@ -119,11 +119,6 @@ one that does, keeps its settings in its own NVS namespace (switching
 toys never loses settings), and shares the Wi-Fi credential escrow so
 the next toy you boot is already on your network.
 
-<!-- TODO screenshot: docs/images/marketplace.png — on-device
-     marketplace card in a station dashboard (settings unlocked),
-     catalog list showing running / installed / update-available
-     states for several toys. Crop or blur anything private (no LAN
-     IPs, SSIDs, coordinates, or identity hashes). -->
 ![The on-device marketplace in a station dashboard](docs/images/marketplace.png)
 
 ## First install: the meshtoys.shop flasher
