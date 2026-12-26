@@ -5,11 +5,11 @@
       "parts": [
         {
           "offset": 0,
-          "path": "bins/meshcore-scanner-v0.1.5.bin"
+          "path": "bins/meshcore-scanner-v0.1.6.bin"
         }
       ]
     }
   ],
   "name": "MeshCore Scanner (T-LoRa Dual)",
-  "version": "0.1.5"
+  "version": "0.1.6"
 }
