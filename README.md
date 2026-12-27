@@ -23,7 +23,7 @@ switching between them is a reboot, not a reflash.
   manifest schema, and base-firmware behaviour.
 
 <!-- TODO screenshot: docs/images/storefront.png — meshtoys.shop home
-     page, full catalog grid visible with all six toy cards (name,
+     page, full catalog grid visible with all seven toy cards (name,
      version badge, BASE badge where present) and the "Flash a board
      over USB" button. No LAN IPs, SSIDs, or other private details in
      frame. -->
@@ -190,8 +190,8 @@ marker, publish a release in your own repo, and open a PR bumping
 
 ## Status
 
-Spec v0.1 draft, six toys in the catalog (two bases, a companion, two
-scanners, and the repeater + companion), storefront and web flasher
+Spec v0.1 draft, seven toys in the catalog (two bases, a companion, two
+scanners, the repeater + companion, and the room server + companion), storefront and web flasher
 live at https://meshtoys.shop. The catalog client — manifest
 fetch/cache, verified download into the on-board store, install via
 the switcher — is verified working on device, and every toy above
