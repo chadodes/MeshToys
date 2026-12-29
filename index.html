@@ -98,7 +98,7 @@
 
   <footer>
     <span>MeshToys — designed by Chad Ringstrom, 2026</span>
-    <span>Every toy runs on the <a href="https://www.lilygo.cc/3cbm9h">LilyGO T-LoRa Dual</a> — affiliate link, supports the project at no extra cost to you · <a href="https://wiki.lilygo.cc/products/t-lora-series/t-lora-dual/">Board docs (LilyGO wiki)</a></span>
+    <span>Every toy runs on the <a href="https://www.lilygo.cc/3cbm9h">LilyGO T-LoRa Dual</a> — affiliate link, supports the project at no extra cost to you</span>
     <span><a href="https://github.com/chadodes/MeshToys">github.com/chadodes/MeshToys</a> · <a href="toys.json">toys.json</a></span>
   </footer>
 </div>
@@ -123,7 +123,7 @@
       meta.innerHTML = "Size <b>" + (t.size/1024).toFixed(0) + " KB</b> · NVS <b>" + t.nvsNamespace + "</b><br>SHA-256 <b>" + (t.sha256 || "").substring(0, 16) + "…</b>";
       c.appendChild(meta);
       var d = el("a", "btn", "Download .bin"); d.href = t.url; c.appendChild(d);
-      if (repos[t.id]) { var g = el("a", "btn ghost", "Project repo"); g.href = repos[t.id]; c.appendChild(g); }
+      if (repos[t.id]) { var g = el("a", "btn ghost"); g.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Project repo'; g.href = repos[t.id]; c.appendChild(g); }
       box.appendChild(c);
     });
     if (!box.children.length) document.getElementById("catnote").innerHTML = "<span class='err'>The catalog is empty right now.</span>";
