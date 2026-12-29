@@ -23,7 +23,7 @@ switching between them is a reboot, not a reflash.
   manifest schema, and base-firmware behaviour.
 
 <!-- TODO screenshot: docs/images/storefront.png — meshtoys.shop home
-     page, full catalog grid visible with all seven toy cards (name,
+     page, full catalog grid visible with all eight toy cards (name,
      version badge, BASE badge where present) and the "Flash a board
      over USB" button. No LAN IPs, SSIDs, or other private details in
      frame. -->
@@ -38,7 +38,9 @@ switching between them is a reboot, not a reflash.
 | MeshCore Companion (T-LoRa Dual) | 0.1.5 | Stock MeshCore WiFi companion with the radio 1/2 antenna switcher and the MeshToys marketplace web interface: companion app over TCP 5000, first-boot WiFi credential adoption from a base station's escrow, always-on serial text CLI | 1,299,872 B | `b6ea5bce70df34af` | [TLoRa-Dual-MeshCore](https://github.com/chadodes/TLoRa-Dual-MeshCore) |
 | Meshtastic Scanner (T-LoRa Dual) | 0.1.5 | Receive-only Meshtastic scanner: per-radio preset checklists, 8 s dwell scanning with a 3-minute hold on traffic (10-minute cap), default-channel decode into the live terminal, per-preset heard stats. Never transmits | 1,263,008 B | `aafb99ac3a274afe` | [MeshToy-Scanner-MT](https://github.com/chadodes/MeshToy-Scanner-MT) |
 | MeshCore Scanner (T-LoRa Dual) | 0.1.5 | Receive-only MeshCore scanner: per-radio profile checklists (Canada, NEO CR8, SCARCS, Private Fast) plus four user-defined presets, 8 s dwell scanning with a 3-minute hold on traffic (10-minute cap), advert and Public-channel decode into the live terminal, per-profile heard stats. Never transmits | 1,285,280 B | `6be94e176907943c` | [MeshToy-Scanner-MC](https://github.com/chadodes/MeshToy-Scanner-MC) |
-| Multipass Repeater + Companion (MeshCore) | 0.1.4 | Two MeshCore nodes in one board: Radio 1 is a repeater locked to a chosen profile with repeater adverts and location broadcast, Radio 2 is a companion over Wi-Fi (app connects by IP, TCP 5000). No forwarding between radios; separate identities; companion identity and contacts preserved | 1,293,248 B | `96513a5db85e78ca` | [TLoRa-Dual-MeshCore](https://github.com/chadodes/TLoRa-Dual-MeshCore) |
+| Multipass Repeater + Companion (MeshCore) | 0.2.2 | Two MeshCore nodes in one board: Radio 1 is a repeater locked to a chosen profile with repeater adverts, location broadcast, MeshBud-style bot (!test/!path/!ping) and admin login/CLI, Radio 2 is a companion over Wi-Fi (app connects by IP, TCP 5000). No forwarding between radios; separate identities; companion identity and contacts preserved | 1,299,936 B | `8baa3128fbf055d6` | [TLoRa-Dual-MeshCore](https://github.com/chadodes/TLoRa-Dual-MeshCore) |
+| Multipass Room Server + Companion (MeshCore) | 0.1.3 | Two MeshCore nodes in one board: Radio 1 is a room server (32 stored posts, admin/guest passwords), Radio 2 is a companion over Wi-Fi (TCP 5000). No forwarding between radios; separate identities | 1,298,464 B | `995dacc1b5dc5d65` | [TLoRa-Dual-MeshCore](https://github.com/chadodes/TLoRa-Dual-MeshCore) |
+| Multipass Dual Room Server (MeshCore) | 0.1.0 | Two independent room servers, one per radio, each on its own profile with separate identities and admin/guest passwords. No companion, no forwarding between rooms | 1,298,976 B | `07421e93d95be2be` | [TLoRa-Dual-MeshCore](https://github.com/chadodes/TLoRa-Dual-MeshCore) |
 
 Full SHA-256 hashes and download URLs live in [toys.json](toys.json) —
 verify against that file, not this table, before trusting an image.
@@ -190,8 +192,9 @@ marker, publish a release in your own repo, and open a PR bumping
 
 ## Status
 
-Spec v0.1 draft, seven toys in the catalog (two bases, a companion, two
-scanners, the repeater + companion, and the room server + companion), storefront and web flasher
+Spec v0.1 draft, eight toys in the catalog (two bases, a companion, two
+scanners, the repeater + companion, the room server + companion, and
+the dual room server), storefront and web flasher
 live at https://meshtoys.shop. The catalog client — manifest
 fetch/cache, verified download into the on-board store, install via
 the switcher — is verified working on device, and every toy above

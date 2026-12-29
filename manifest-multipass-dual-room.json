@@ -1,0 +1,1 @@
+{"builds":[{"chipFamily":"ESP32","parts":[{"offset":0,"path":"bins/multipass-dual-room-v0.1.0.bin"}]}],"name":"Multipass Dual Room Server (MeshCore)","version":"0.1.0"}
